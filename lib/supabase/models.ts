@@ -1,4 +1,3 @@
-// lib/supabase/models.ts
 export interface Board {
   id: string;
   title: string;
@@ -15,8 +14,12 @@ export interface Column {
   title: string;
   sort_order: number;
   created_at: string;
-  user_id: string,
+  user_id: string;
 }
+
+export type ColumnWithTasks = Column & {
+  tasks: Task[];
+};
 
 export interface Task {
   id: string;
@@ -28,5 +31,4 @@ export interface Task {
   priority: "low" | "medium" | "high";
   sort_order: number;
   created_at: string;
-  updated_at: string;
 }
